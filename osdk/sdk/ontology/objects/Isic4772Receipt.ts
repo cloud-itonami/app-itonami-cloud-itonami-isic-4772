@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PharmacyOrder } from './PharmacyOrder.js';
+import type { Isic4772SchemeEntry } from './Isic4772SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PharmacySubscriber {
+export namespace Isic4772Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'disclosureConsentLevel'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'licenseTier'
-    | 'registeredAt'
-    | 'subscriberId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly orders: PharmacyOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4772SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisclosureConsentLevel'
+     *   display name: 'CreatedAt'
      */
-    readonly disclosureConsentLevel: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +70,39 @@ export namespace PharmacySubscriber {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseTier'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseTier: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubscriberId'
+     *   display name: 'RootCid'
      */
-    readonly subscriberId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace PharmacySubscriber {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PharmacySubscriber, PharmacySubscriber.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4772Receipt, Isic4772Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PharmacySubscriber.Props = keyof PharmacySubscriber.Props,
-  > = $Osdk.Instance<PharmacySubscriber, OPTIONS, K>;
+    K extends keyof Isic4772Receipt.Props = keyof Isic4772Receipt.Props,
+  > = $Osdk.Instance<Isic4772Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PharmacySubscriber.Props = keyof PharmacySubscriber.Props,
+    K extends keyof Isic4772Receipt.Props = keyof Isic4772Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PharmacySubscriber extends $ObjectTypeDefinition {
+export interface Isic4772Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PharmacySubscriber';
-  primaryKeyApiName: 'subscriberId';
+  apiName: 'Isic4772Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PharmacySubscriber.ObjectSet;
-    props: PharmacySubscriber.Props;
-    linksType: PharmacySubscriber.Links;
-    strictProps: PharmacySubscriber.StrictProps;
-    requiredProps: 'subscriberId';
-    apiName: 'PharmacySubscriber';
-    description: 'Licensed subscriber entity authorized to receive dispensing disclosures under ISIC 4772.';
-    displayName: 'Pharmacy Subscriber';
+    objectSet: Isic4772Receipt.ObjectSet;
+    props: Isic4772Receipt.Props;
+    linksType: Isic4772Receipt.Links;
+    strictProps: Isic4772Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4772Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4772.';
+    displayName: 'ISIC-4772 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,30 @@ export interface PharmacySubscriber extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orders: $ObjectMetadata.Link<PharmacyOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4772SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'subscriberId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisclosureConsentLevel'
-       */
-      disclosureConsentLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +205,39 @@ export interface PharmacySubscriber extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseTier'
+       *   display name: 'ReceiptId'
        */
-      licenseTier: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubscriberId'
+       *   display name: 'RootCid'
        */
-      subscriberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface PharmacySubscriber extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PharmacySubscriber';
+    rid: 'ri.Isic4772Receipt';
     status: 'ACTIVE';
-    titleProperty: 'subscriberId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PharmacySubscriber = {
+export const Isic4772Receipt = {
   type: 'object',
-  apiName: 'PharmacySubscriber',
+  apiName: 'Isic4772Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'subscriberId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PharmacySubscriber',
+    rid: 'ri.Isic4772Receipt',
   },
-} satisfies PharmacySubscriber & { internalDoNotUseMetadata: { rid: string } } as PharmacySubscriber;
+} satisfies Isic4772Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4772Receipt;
